@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Relatório Meta Ads — Maio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070710;--bg2:#0c0c20;--bg3:#10102a;
+  --blue:#2563EB;--blue-l:#3B82F6;--blue-xl:#60A5FA;
+  --blue-glow:rgba(37,99,235,0.3);--blue-border:rgba(59,130,246,0.2);
+  --card:rgba(255,255,255,0.03);--card-b:rgba(59,130,246,0.18);
+  --text:#fff;--muted:#94A3B8;--dim:#475569;
+  --green:#10B981;--yellow:#F59E0B;--red:#EF4444;--orange:#F97316;
+  --r:14px;--r-sm:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* grid bg */
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(37,99,235,0.03)1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,0.03)1px,transparent 1px);background-size:52px 52px;pointer-events:none;z-index:0}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+
+/* fade-in on scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(7,7,16,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--blue-border);padding:0 28px}
+.nav-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.nav-logo{font-size:13px;font-weight:700;color:var(--blue-l);letter-spacing:-0.01em}
+.nav-links{display:flex;gap:4px}
+.nav-links a{font-size:12px;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:var(--r-sm);transition:color .2s,background .2s}
+.nav-links a:hover{color:#fff;background:rgba(59,130,246,0.1)}
+.nav-period{font-size:11px;color:var(--dim);background:rgba(59,130,246,0.08);border:1px solid var(--blue-border);border-radius:100px;padding:4px 12px;white-space:nowrap}
+
+/* ── HERO ── */
+header{padding:64px 0 56px;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(37,99,235,0.12)0%,transparent 65%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,0.12);border:1px solid rgba(59,130,246,0.3);border-radius:100px;padding:5px 16px;font-size:11px;font-weight:600;color:var(--blue-xl);letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--blue-l);display:block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+h1{font-size:clamp(32px,5vw,56px);font-weight:900;letter-spacing:-.04em;line-height:1.05;margin-bottom:16px}
+h1 em{font-style:normal;background:linear-gradient(135deg,#fff 20%,var(--blue-l)100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:15px;color:var(--muted);max-width:540px;margin-bottom:32px}
+.hero-rule{height:2px;width:80px;background:linear-gradient(90deg,var(--blue),transparent);border-radius:2px;animation:slideIn .8s ease forwards}
+@keyframes slideIn{from{width:0}to{width:80px}}
+.hero-meta{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:32px}
+.hero-stat{display:flex;flex-direction:column;gap:2px}
+.hero-stat-v{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.hero-stat-v.blue{color:var(--blue-l)}
+.hero-stat-v.green{color:var(--green)}
+.hero-stat-l{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.hero-div{width:1px;height:36px;background:var(--blue-border)}
+
+/* ── SECTION HEADER ── */
+.sec-head{margin-bottom:36px}
+.sec-num{font-size:11px;font-weight:700;color:var(--blue-l);text-transform:uppercase;letter-spacing:.14em;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.sec-num::after{content:'';flex:1;height:1px;background:var(--blue-border);max-width:60px}
+.sec-title{font-size:clamp(20px,2.8vw,28px);font-weight:800;letter-spacing:-.03em}
+section{padding:60px 0}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--blue-border),transparent)}
+
+/* ── KPI CARDS ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+@media(max-width:900px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--card-b);border-radius:var(--r);padding:22px 18px;position:relative;overflow:hidden;transition:border-color .25s,transform .2s;cursor:default}
+.kpi:hover{border-color:var(--blue-l);transform:translateY(-3px)}
+.kpi::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:0;transition:opacity .3s}
+.kpi:hover::after{opacity:1}
+.kpi-icon{font-size:22px;margin-bottom:14px;display:block}
+.kpi-lbl{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:5px}
+.kpi-val{font-size:clamp(18px,2.2vw,24px);font-weight:900;letter-spacing:-.03em;line-height:1}
+.kpi-val.g{color:var(--green)}
+.kpi-val.b{color:var(--blue-l)}
+.kpi-foot{font-size:11px;color:var(--dim);margin-top:6px}
+.kpi-trend{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:600;margin-top:5px}
+.kpi-trend.up{color:var(--green)}
+.kpi-trend.down{color:var(--red)}
+.kpi-trend.neutral{color:var(--yellow)}
+
+/* secondary row */
+.sec-row{display:flex;flex-wrap:wrap;gap:0;background:rgba(37,99,235,0.06);border:1px solid var(--blue-border);border-radius:var(--r);overflow:hidden;margin-top:20px}
+.sec-item{flex:1;min-width:130px;padding:14px 18px;border-right:1px solid var(--blue-border)}
+.sec-item:last-child{border-right:none}
+.sec-item-l{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.sec-item-v{font-size:15px;font-weight:700;color:#fff}
+
+/* ── FUNIL ── */
+.funnel-outer{display:flex;flex-direction:column;align-items:center;gap:0;max-width:680px;margin:0 auto}
+.funnel-block{display:flex;flex-direction:column;align-items:center;width:100%}
+.funnel-trap{
+  height:72px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  cursor:default;
+  transition:filter .2s;
+}
+.funnel-trap:hover{filter:brightness(1.15)}
+.funnel-trap-inner{
+  position:absolute;inset:0;
+  border-radius:4px;
+}
+.funnel-content{position:relative;z-index:1;text-align:center;padding:0 20px}
+.f-stage{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,0.6);margin-bottom:2px}
+.f-num{font-size:clamp(18px,2.5vw,26px);font-weight:900;letter-spacing:-.03em;color:#fff;line-height:1}
+.f-label{font-size:11px;color:rgba(255,255,255,0.7);font-weight:500}
+
+.funnel-connector{display:flex;flex-direction:column;align-items:center;width:2px;position:relative;margin:0 auto}
+.funnel-conn-line{width:2px;height:28px;background:linear-gradient(180deg,var(--blue),rgba(37,99,235,0.2))}
+.funnel-rate{
+  background:rgba(7,7,16,0.95);
+  border:1px solid var(--blue-border);
+  border-radius:100px;
+  padding:3px 12px;
+  font-size:11px;
+  font-weight:600;
+  color:var(--blue-l);
+  white-space:nowrap;
+  margin:6px 0;
+}
+.funnel-conn-line2{width:2px;height:28px;background:linear-gradient(180deg,rgba(37,99,235,0.2),var(--blue))}
+
+/* step 1 — topo (100%) */
+.f1 .funnel-trap{width:100%}
+.f1 .funnel-trap-inner{clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);background:linear-gradient(135deg,rgba(37,99,235,0.55),rgba(37,99,235,0.35))}
+/* step 2 (82%) */
+.f2 .funnel-trap{width:82%}
+.f2 .funnel-trap-inner{clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);background:linear-gradient(135deg,rgba(37,99,235,0.65),rgba(37,99,235,0.45))}
+/* step 3 (60%) */
+.f3 .funnel-trap{width:60%}
+.f3 .funnel-trap-inner{clip-path:polygon(0 0,100% 0,93% 100%,7% 100%);background:linear-gradient(135deg,rgba(59,130,246,0.75),rgba(37,99,235,0.55))}
+/* step 4 (40%) */
+.f4 .funnel-trap{width:40%}
+.f4 .funnel-trap-inner{clip-path:polygon(0 0,100% 0,90% 100%,10% 100%);background:linear-gradient(135deg,rgba(59,130,246,0.85),rgba(16,185,129,0.4))}
+/* step 5 — conversão (24%) */
+.f5 .funnel-trap{width:24%}
+.f5 .funnel-trap-inner{clip-path:polygon(0 0,100% 0,85% 100%,15% 100%);background:linear-gradient(135deg,var(--green),rgba(16,185,129,0.6))}
+
+.funnel-insight{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:32px;padding:16px 24px;background:rgba(37,99,235,0.06);border:1px solid var(--blue-border);border-radius:var(--r)}
+.fi{text-align:center}
+.fi-v{font-size:16px;font-weight:800;color:#fff}
+.fi-l{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+
+/* ── CHARTS ── */
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:768px){.charts-grid{grid-template-columns:1fr}}
+.chart-card{background:var(--card);border:1px solid var(--card-b);border-radius:var(--r);padding:28px;backdrop-filter:blur(10px)}
+.chart-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:4px}
+.chart-sub{font-size:11px;color:var(--dim);margin-bottom:20px}
+.chart-wrap{position:relative;height:300px}
+.chart-wrap canvas{max-height:300px!important}
+.chart-full{background:var(--card);border:1px solid var(--card-b);border-radius:var(--r);padding:28px;backdrop-filter:blur(10px);margin-top:20px}
+.chart-full .chart-wrap{height:280px}
+.chart-full canvas{max-height:280px!important}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--card-b)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead tr{background:rgba(37,99,235,0.08);border-bottom:1px solid var(--blue-border)}
+thead th{padding:13px 16px;text-align:left;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;white-space:nowrap}
+tbody tr{border-bottom:1px solid rgba(255,255,255,0.04);transition:background .15s}
+tbody tr:hover{background:rgba(37,99,235,0.06)}
+tbody tr:last-child{border-bottom:none}
+td{padding:13px 16px;color:#fff;white-space:nowrap}
+.td-name{max-width:220px;white-space:normal;font-weight:500}
+.td-mono{font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:100px;padding:3px 10px;font-size:10px;font-weight:700;letter-spacing:.04em}
+.badge-on{background:rgba(16,185,129,0.1);color:var(--green);border:1px solid rgba(16,185,129,0.2)}
+.badge-off{background:rgba(71,85,105,0.15);color:var(--dim);border:1px solid rgba(71,85,105,0.2)}
+.badge-on::before,.badge-off::before{content:'●';font-size:7px}
+.rg{color:var(--green);font-weight:800}
+.ry{color:var(--yellow);font-weight:800}
+.rr{color:var(--red);font-weight:800}
+.rd{color:var(--dim)}
+
+/* ── AD CARDS ── */
+.ads-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px}
+.ad{background:var(--card);border:1px solid var(--card-b);border-radius:var(--r);padding:22px 22px 22px 26px;position:relative;overflow:hidden;transition:border-color .25s,transform .2s}
+.ad:hover{border-color:var(--blue-l);transform:translateY(-2px)}
+/* borda esquerda colorida */
+.ad::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:var(--r) 0 0 var(--r)}
+.ad.compra::before{background:linear-gradient(180deg,var(--green),rgba(16,185,129,0.3))}
+.ad.msg::before{background:linear-gradient(180deg,var(--blue-l),rgba(59,130,246,0.3))}
+.ad.video::before{background:linear-gradient(180deg,var(--orange),rgba(249,115,22,0.3))}
+.ad-type{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin-bottom:8px}
+.ad-type.compra{color:var(--green)}
+.ad-type.msg{color:var(--blue-l)}
+.ad-type.video{color:var(--orange)}
+.ad-name{font-size:13px;font-weight:700;color:#fff;line-height:1.45;margin-bottom:18px}
+.ad-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.an-l{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.an-v{font-size:18px;font-weight:900;color:#fff;line-height:1}
+.an-v.g{color:var(--green)}
+.an-v.b{color:var(--blue-l)}
+.ad-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;padding:4px 10px;border-radius:100px;background:rgba(255,255,255,0.04)}
+.ad-badge.top{color:var(--green);background:rgba(16,185,129,0.08)}
+
+/* ── ANÁLISE ESTRATÉGICA ── */
+.strategy-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:var(--r);overflow:hidden;border:1px solid var(--blue-border)}
+@media(max-width:680px){.strategy-grid{grid-template-columns:1fr}}
+.sq{padding:32px 28px}
+.sq-forcas{background:rgba(37,99,235,0.05)}
+.sq-melhoria{background:rgba(239,68,68,0.05)}
+.sq-oport{background:rgba(16,185,129,0.05);border-top:1px solid var(--blue-border)}
+.sq-riscos{background:rgba(249,115,22,0.05);border-top:1px solid var(--blue-border)}
+@media(min-width:681px){
+  .sq-melhoria{border-left:1px solid var(--blue-border)}
+  .sq-riscos{border-left:1px solid var(--blue-border)}
+}
+.sq-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.sq-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.sq-forcas .sq-ico{background:rgba(37,99,235,0.15)}
+.sq-melhoria .sq-ico{background:rgba(239,68,68,0.12)}
+.sq-oport .sq-ico{background:rgba(16,185,129,0.12)}
+.sq-riscos .sq-ico{background:rgba(249,115,22,0.12)}
+.sq-label{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+.sq-name{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.sq-forcas .sq-name{color:var(--blue-l)}
+.sq-melhoria .sq-name{color:var(--red)}
+.sq-oport .sq-name{color:var(--green)}
+.sq-riscos .sq-name{color:var(--orange)}
+.sq ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.sq li{display:flex;gap:10px;font-size:12.5px;color:var(--muted);line-height:1.55;align-items:flex-start}
+.sq-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:8px}
+.sq-forcas .sq-dot{background:var(--blue-l)}
+.sq-melhoria .sq-dot{background:var(--red)}
+.sq-oport .sq-dot{background:var(--green)}
+.sq-riscos .sq-dot{background:var(--orange)}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--blue-border);padding:28px 0}
+.foot-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.foot-brand{font-size:13px;font-weight:800;color:var(--blue-l)}
+.foot-brand span{color:var(--dim);font-weight:400;margin-left:8px}
+.foot-info{font-size:11px;color:var(--dim)}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .funnel-outer{max-width:100%}
+  .f3 .funnel-trap{width:76%}
+  .f4 .funnel-trap{width:56%}
+  .f5 .funnel-trap{width:38%}
+  section{padding:44px 0}
+  .wrap{padding:0 16px}
+  nav{padding:0 16px}
+  .sec-row{flex-direction:column}
+  .sec-item{border-right:none;border-bottom:1px solid var(--blue-border)}
+  .sec-item:last-child{border-bottom:none}
+  .strategy-grid{grid-template-columns:1fr}
+  .sq-oport{border-top:1px solid var(--blue-border)}
+  .sq-melhoria{border-left:none}
+  .sq-riscos{border-left:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Meta Ads · Relatório Maio 2026</div>
+    <div class="nav-links">
+      <a href="#kpis">KPIs</a>
+      <a href="#funil">Funil</a>
+      <a href="#graficos">Gráficos</a>
+      <a href="#campanhas">Campanhas</a>
+      <a href="#anuncios">Anúncios</a>
+      <a href="#estrategia">Estratégia</a>
+    </div>
+    <div class="nav-period">01 Mai → 31 Mai 2026</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="hero-badge"><span></span>E-commerce + WhatsApp Leads</div>
+      <h1>Performance <em>Meta Ads</em><br>Maio 2026</h1>
+      <p class="hero-sub">Análise completa de campanhas, funil de interação e diagnóstico estratégico para o período de 01 a 31 de maio de 2026.</p>
+      <div class="hero-rule"></div>
+      <div class="hero-meta">
+        <div class="hero-stat">
+          <div class="hero-stat-v green">R$ 54.102</div>
+          <div class="hero-stat-l">Receita Gerada</div>
+        </div>
+        <div class="hero-div"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-v blue">5,35x</div>
+          <div class="hero-stat-l">ROAS Geral</div>
+        </div>
+        <div class="hero-div"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-v">110</div>
+          <div class="hero-stat-l">Compras</div>
+        </div>
+        <div class="hero-div"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-v blue">1.478</div>
+          <div class="hero-stat-l">Leads WhatsApp</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<!-- KPIs -->
+<section id="kpis">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">01</div>
+      <div class="sec-title">Principais Indicadores</div>
+    </div>
+    <div class="kpi-grid reveal">
+      <div class="kpi">
+        <span class="kpi-icon">💰</span>
+        <div class="kpi-lbl">Investimento Total</div>
+        <div class="kpi-val" data-target="10103.27" data-pre="R$ " data-dec="2">R$ 0</div>
+        <div class="kpi-foot">9 campanhas ativas</div>
+        <div class="kpi-trend neutral">→ Maio/26</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-icon">📈</span>
+        <div class="kpi-lbl">Receita Gerada</div>
+        <div class="kpi-val g" data-target="54102.87" data-pre="R$ " data-dec="2">R$ 0</div>
+        <div class="kpi-foot">Atribuição 7 dias</div>
+        <div class="kpi-trend up">↑ Conversões rastreadas</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-icon">⚡</span>
+        <div class="kpi-lbl">ROAS Geral</div>
+        <div class="kpi-val b" data-target="5.35" data-suf="x" data-dec="2">0x</div>
+        <div class="kpi-foot">Compra direta: 7,1x</div>
+        <div class="kpi-trend up">↑ Acima da meta</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-icon">🛒</span>
+        <div class="kpi-lbl">Compras (Pixel)</div>
+        <div class="kpi-val" data-target="110" data-dec="0">0</div>
+        <div class="kpi-foot">Via e-commerce</div>
+        <div class="kpi-trend up">↑ 9 campanhas</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-icon">💬</span>
+        <div class="kpi-lbl">Leads WhatsApp</div>
+        <div class="kpi-val b" data-target="1478" data-dec="0">0</div>
+        <div class="kpi-foot">Conversas iniciadas</div>
+        <div class="kpi-trend up">↑ Pipeline ativo</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-icon">🎯</span>
+        <div class="kpi-lbl">Custo por Compra</div>
+        <div class="kpi-val" data-target="71.50" data-pre="R$ " data-dec="2">R$ 0</div>
+        <div class="kpi-foot">Ticket médio R$ 492</div>
+        <div class="kpi-trend up">↑ CPP competitivo</div>
+      </div>
+    </div>
+    <div class="sec-row reveal">
+      <div class="sec-item"><div class="sec-item-l">Impressões</div><div class="sec-item-v">989.834</div></div>
+      <div class="sec-item"><div class="sec-item-l">Alcance</div><div class="sec-item-v">631.245</div></div>
+      <div class="sec-item"><div class="sec-item-l">Cliques no Link</div><div class="sec-item-v">15.533</div></div>
+      <div class="sec-item"><div class="sec-item-l">CTR Médio</div><div class="sec-item-v">1,12%</div></div>
+      <div class="sec-item"><div class="sec-item-l">CPM Médio</div><div class="sec-item-v">R$ 10,21</div></div>
+      <div class="sec-item"><div class="sec-item-l">Views de Vídeo</div><div class="sec-item-v">92.464</div></div>
+      <div class="sec-item"><div class="sec-item-l">Ticket Médio</div><div class="sec-item-v">R$ 491,84</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FUNIL -->
+<section id="funil">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">02</div>
+      <div class="sec-title">Funil de Interação</div>
+    </div>
+    <div class="funnel-outer reveal">
+
+      <div class="funnel-block f1">
+        <div class="funnel-trap">
+          <div class="funnel-trap-inner"></div>
+          <div class="funnel-content">
+            <div class="f-stage">Topo — Awareness</div>
+            <div class="f-num">989.834</div>
+            <div class="f-label">Impressões totais</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="funnel-connector">
+        <div class="funnel-conn-line"></div>
+        <div class="funnel-rate">63,7% freq. única</div>
+        <div class="funnel-conn-line2"></div>
+      </div>
+
+      <div class="funnel-block f2">
+        <div class="funnel-trap">
+          <div class="funnel-trap-inner"></div>
+          <div class="funnel-content">
+            <div class="f-stage">Alcance</div>
+            <div class="f-num">631.245</div>
+            <div class="f-label">Pessoas únicas impactadas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="funnel-connector">
+        <div class="funnel-conn-line"></div>
+        <div class="funnel-rate">CTR 1,57% · 15.533 cliques</div>
+        <div class="funnel-conn-line2"></div>
+      </div>
+
+      <div class="funnel-block f3">
+        <div class="funnel-trap">
+          <div class="funnel-trap-inner"></div>
+          <div class="funnel-content">
+            <div class="f-stage">Meio — Consideração</div>
+            <div class="f-num">15.533</div>
+            <div class="f-label">Cliques no link</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="funnel-connector">
+        <div class="funnel-conn-line"></div>
+        <div class="funnel-rate">9,5% dos cliques geraram contato</div>
+        <div class="funnel-conn-line2"></div>
+      </div>
+
+      <div class="funnel-block f4">
+        <div class="funnel-trap">
+          <div class="funnel-trap-inner"></div>
+          <div class="funnel-content">
+            <div class="f-stage">Intenção — WhatsApp</div>
+            <div class="f-num">1.478</div>
+            <div class="f-label">Leads WhatsApp iniciados</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="funnel-connector">
+        <div class="funnel-conn-line"></div>
+        <div class="funnel-rate">0,71% dos cliques converteram em compra</div>
+        <div class="funnel-conn-line2"></div>
+      </div>
+
+      <div class="funnel-block f5">
+        <div class="funnel-trap">
+          <div class="funnel-trap-inner"></div>
+          <div class="funnel-content">
+            <div class="f-stage">Conversão</div>
+            <div class="f-num">110</div>
+            <div class="f-label">Compras realizadas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="funnel-insight reveal">
+      <div class="fi"><div class="fi-v" style="color:var(--blue-l)">0,011%</div><div class="fi-l">Imp → Venda</div></div>
+      <div class="fi"><div class="fi-v">1,57%</div><div class="fi-l">Imp → Clique</div></div>
+      <div class="fi"><div class="fi-v" style="color:var(--blue-l)">9,5%</div><div class="fi-l">Clique → Lead WPP</div></div>
+      <div class="fi"><div class="fi-v" style="color:var(--yellow)">0,71%</div><div class="fi-l">Clique → Compra</div></div>
+      <div class="fi"><div class="fi-v" style="color:var(--green)">R$ 491,84</div><div class="fi-l">Ticket Médio</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GRÁFICOS -->
+<section id="graficos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">03</div>
+      <div class="sec-title">Análise Gráfica</div>
+    </div>
+
+    <!-- Donut + ROAS -->
+    <div class="charts-grid reveal">
+      <div class="chart-card">
+        <div class="chart-title">Distribuição do Investimento</div>
+        <div class="chart-sub">Por campanha · Total R$ 10.103</div>
+        <div class="chart-wrap">
+          <canvas id="donutChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">ROAS por Campanha</div>
+        <div class="chart-sub">Linha azul = meta de 5x</div>
+        <div class="chart-wrap">
+          <canvas id="roasChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Investido vs Receita -->
+    <div class="chart-full reveal">
+      <div class="chart-title">Investido vs Receita por Campanha</div>
+      <div class="chart-sub">Campanhas com compras registradas · valores em R$</div>
+      <div class="chart-wrap" style="height:260px">
+        <canvas id="compareChart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CAMPANHAS -->
+<section id="campanhas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">04</div>
+      <div class="sec-title">Campanhas — Maio 2026</div>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Campanha</th>
+            <th>Objetivo</th>
+            <th>Status</th>
+            <th>Investido</th>
+            <th>Compras</th>
+            <th>Receita</th>
+            <th>ROAS</th>
+            <th>CPP / CPL</th>
+            <th>Impressões</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-name">[ESCALA BAIANA] 01/05</td>
+            <td>Compra</td>
+            <td><span class="badge badge-on">Ativo</span></td>
+            <td class="td-mono">R$ 2.513,35</td>
+            <td>36</td>
+            <td class="td-mono">R$ 18.374,76</td>
+            <td class="rg">7,31x</td>
+            <td class="td-mono">R$ 69,82</td>
+            <td class="td-mono">154.732</td>
+          </tr>
+          <tr>
+            <td class="td-name">MENSAGEM — Público Quente Abril</td>
+            <td>WhatsApp</td>
+            <td><span class="badge badge-on">Ativo</span></td>
+            <td class="td-mono">R$ 2.104,96</td>
+            <td>7 + 739 msgs</td>
+            <td class="td-mono">R$ 3.156,57</td>
+            <td class="ry">1,50x</td>
+            <td class="td-mono">R$ 2,85/msg</td>
+            <td class="td-mono">177.544</td>
+          </tr>
+          <tr>
+            <td class="td-name">[COMPRA] Criativos Validados</td>
+            <td>Compra</td>
+            <td><span class="badge badge-on">Ativo</span></td>
+            <td class="td-mono">R$ 1.981,65</td>
+            <td>28</td>
+            <td class="td-mono">R$ 13.962,90</td>
+            <td class="rg">7,05x</td>
+            <td class="td-mono">R$ 70,77</td>
+            <td class="td-mono">134.622</td>
+          </tr>
+          <tr>
+            <td class="td-name">[RMKT] Compra</td>
+            <td>Remarketing</td>
+            <td><span class="badge badge-on">Ativo</span></td>
+            <td class="td-mono">R$ 1.553,96</td>
+            <td>27</td>
+            <td class="td-mono">R$ 13.217,75</td>
+            <td class="rg">8,51x</td>
+            <td class="td-mono">R$ 57,55</td>
+            <td class="td-mono">73.777</td>
+          </tr>
+          <tr>
+            <td class="td-name">[D] 10/03 — Tráfego</td>
+            <td>Page View</td>
+            <td><span class="badge badge-on">Ativo</span></td>
+            <td class="td-mono">R$ 471,54</td>
+            <td>—</td>
+            <td class="td-mono">—</td>
+            <td class="rd">—</td>
+            <td class="td-mono">R$ 0,06/PV</td>
+            <td class="td-mono">126.055</td>
+          </tr>
+          <tr>
+            <td class="td-name">[A] 10/03 — Awareness</td>
+            <td>Vídeo Thruplay</td>
+            <td><span class="badge badge-on">Ativo</span></td>
+            <td class="td-mono">R$ 465,26</td>
+            <td>—</td>
+            <td class="td-mono">—</td>
+            <td class="rd">—</td>
+            <td class="td-mono">R$ 0,005/view</td>
+            <td class="td-mono">232.004</td>
+          </tr>
+          <tr>
+            <td class="td-name">[D] 05/05</td>
+            <td>Compra</td>
+            <td><span class="badge badge-off">Encerrado</span></td>
+            <td class="td-mono">R$ 387,23</td>
+            <td>6</td>
+            <td class="td-mono">R$ 2.378,16</td>
+            <td class="rg">6,14x</td>
+            <td class="td-mono">R$ 64,54</td>
+            <td class="td-mono">19.852</td>
+          </tr>
+          <tr>
+            <td class="td-name">Validação Criativo Abril Leva 2</td>
+            <td>Compra</td>
+            <td><span class="badge badge-off">Encerrado</span></td>
+            <td class="td-mono">R$ 339,65</td>
+            <td>5</td>
+            <td class="td-mono">R$ 2.588,74</td>
+            <td class="rg">7,62x</td>
+            <td class="td-mono">R$ 67,93</td>
+            <td class="td-mono">37.568</td>
+          </tr>
+          <tr>
+            <td class="td-name">[COMPRA] Validação de Criativo</td>
+            <td>Compra</td>
+            <td><span class="badge badge-off">Encerrado</span></td>
+            <td class="td-mono">R$ 285,67</td>
+            <td>1</td>
+            <td class="td-mono">R$ 423,99</td>
+            <td class="rr">1,48x</td>
+            <td class="td-mono">R$ 285,67</td>
+            <td class="td-mono">33.680</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ANÚNCIOS -->
+<section id="anuncios">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">05</div>
+      <div class="sec-title">Top Criativos por Performance</div>
+    </div>
+    <div class="ads-grid reveal">
+      <div class="ad compra">
+        <div class="ad-type compra">Compra — Melhor ROAS</div>
+        <div class="ad-name">AD01 — Qual a diferença plástico e Kings (3 Abertão NE)</div>
+        <div class="ad-nums">
+          <div><div class="an-l">ROAS</div><div class="an-v g">10,07x</div></div>
+          <div><div class="an-l">Compras</div><div class="an-v">8</div></div>
+          <div><div class="an-l">Gasto</div><div class="an-v">R$ 557</div></div>
+          <div><div class="an-l">CPP</div><div class="an-v">R$ 69,74</div></div>
+        </div>
+        <span class="ad-badge top">★ Acima da média</span>
+      </div>
+      <div class="ad compra">
+        <div class="ad-type compra">Compra — RMKT Inverno</div>
+        <div class="ad-name">VID — RMKT Inverno (Mix Público Quente 14/05)</div>
+        <div class="ad-nums">
+          <div><div class="an-l">ROAS</div><div class="an-v g">9,25x</div></div>
+          <div><div class="an-l">Compras</div><div class="an-v">11</div></div>
+          <div><div class="an-l">Gasto</div><div class="an-v">R$ 604</div></div>
+          <div><div class="an-l">CPP</div><div class="an-v">R$ 54,97</div></div>
+        </div>
+        <span class="ad-badge top">★ Melhor CPP do período</span>
+      </div>
+      <div class="ad compra">
+        <div class="ad-type compra">Compra — Público Quente</div>
+        <div class="ad-name">AD-01 IMG Fusca Capa Vermelha (Mix Público Quente)</div>
+        <div class="ad-nums">
+          <div><div class="an-l">ROAS</div><div class="an-v g">8,71x</div></div>
+          <div><div class="an-l">Compras</div><div class="an-v">8</div></div>
+          <div><div class="an-l">Gasto</div><div class="an-v">R$ 436</div></div>
+          <div><div class="an-l">CPP</div><div class="an-v">R$ 54,53</div></div>
+        </div>
+        <span class="ad-badge top">★ Acima da média</span>
+      </div>
+      <div class="ad compra">
+        <div class="ad-type compra">Compra — Maior Volume</div>
+        <div class="ad-name">AD01 — Review All Black (Aberto Nordeste)</div>
+        <div class="ad-nums">
+          <div><div class="an-l">ROAS</div><div class="an-v g">7,12x</div></div>
+          <div><div class="an-l">Compras</div><div class="an-v">16</div></div>
+          <div><div class="an-l">Gasto</div><div class="an-v">R$ 1.037</div></div>
+          <div><div class="an-l">CPP</div><div class="an-v">R$ 64,83</div></div>
+        </div>
+        <span class="ad-badge top">★ Maior volume de conversão</span>
+      </div>
+      <div class="ad msg">
+        <div class="ad-type msg">WhatsApp — Maior Volume</div>
+        <div class="ad-name">AD03 — Review Fusca Vermelho (Públicos Quentes)</div>
+        <div class="ad-nums">
+          <div><div class="an-l">CPL WPP</div><div class="an-v b">R$ 2,89</div></div>
+          <div><div class="an-l">Mensagens</div><div class="an-v">200</div></div>
+          <div><div class="an-l">Gasto</div><div class="an-v">R$ 578</div></div>
+          <div><div class="an-l">CTR</div><div class="an-v">1,22%</div></div>
+        </div>
+        <span class="ad-badge top">★ Acima da média</span>
+      </div>
+      <div class="ad msg">
+        <div class="ad-type msg">WhatsApp — Engajamento</div>
+        <div class="ad-name">AD05 — Caramba, esse é seu carro? (Públicos Quentes)</div>
+        <div class="ad-nums">
+          <div><div class="an-l">CPL WPP</div><div class="an-v b">R$ 2,88</div></div>
+          <div><div class="an-l">Mensagens</div><div class="an-v">277</div></div>
+          <div><div class="an-l">Gasto</div><div class="an-v">R$ 798</div></div>
+          <div><div class="an-l">CTR</div><div class="an-v">0,71%</div></div>
+        </div>
+        <span class="ad-badge top">★ Acima da média</span>
+      </div>
+      <div class="ad compra">
+        <div class="ad-type compra">Compra — Público Richard</div>
+        <div class="ad-name">VID — Richard Coberto de Capa (Mix Público Quente)</div>
+        <div class="ad-nums">
+          <div><div class="an-l">ROAS</div><div class="an-v g">7,45x</div></div>
+          <div><div class="an-l">Compras</div><div class="an-v">8</div></div>
+          <div><div class="an-l">Gasto</div><div class="an-v">R$ 513</div></div>
+          <div><div class="an-l">CPP</div><div class="an-v">R$ 64,13</div></div>
+        </div>
+        <span class="ad-badge">Na média</span>
+      </div>
+      <div class="ad video">
+        <div class="ad-type video">Awareness — Vídeo</div>
+        <div class="ad-name">Da uma olhada ali atrás (Nordeste 18+)</div>
+        <div class="ad-nums">
+          <div><div class="an-l">Views</div><div class="an-v">92.361</div></div>
+          <div><div class="an-l">CPV</div><div class="an-v">R$ 0,005</div></div>
+          <div><div class="an-l">Gasto</div><div class="an-v">R$ 464</div></div>
+          <div><div class="an-l">CPM</div><div class="an-v">R$ 2,01</div></div>
+        </div>
+        <span class="ad-badge">Alcance máximo · aquecimento</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ANÁLISE ESTRATÉGICA -->
+<section id="estrategia">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">06</div>
+      <div class="sec-title">Análise Estratégica</div>
+    </div>
+    <div class="strategy-grid reveal">
+      <div class="sq sq-forcas">
+        <div class="sq-head">
+          <div class="sq-ico">💪</div>
+          <div>
+            <div class="sq-label">Interno · Positivo</div>
+            <div class="sq-name">Pontos Fortes</div>
+          </div>
+        </div>
+        <ul>
+          <li><div class="sq-dot"></div>ROAS de 7–9x nas campanhas de compra ativas — muito acima da média do mercado</li>
+          <li><div class="sq-dot"></div>[RMKT] Compra com ROAS 8,51x — remarketing altamente eficiente e escalável</li>
+          <li><div class="sq-dot"></div>CPP competitivo de R$ 52–70 para ticket médio de R$ 492</li>
+          <li><div class="sq-dot"></div>Criativos de review de veículos validados com classificação "Acima da Média" pelo Meta</li>
+          <li><div class="sq-dot"></div>[Escala Baiana] com maior receita absoluta: 36 compras, R$ 18.374 em maio</li>
+          <li><div class="sq-dot"></div>Mix Público Quente 14/05 com ROAS 9,25x — melhor custo-benefício do período</li>
+          <li><div class="sq-dot"></div>1.478 leads WhatsApp como pipeline de vendas ativo a ser nutrido</li>
+          <li><div class="sq-dot"></div>Nordeste validado como mercado principal com múltiplos públicos testados</li>
+        </ul>
+      </div>
+      <div class="sq sq-melhoria">
+        <div class="sq-head">
+          <div class="sq-ico">⚠️</div>
+          <div>
+            <div class="sq-label">Interno · A Melhorar</div>
+            <div class="sq-name">Pontos de Melhoria</div>
+          </div>
+        </div>
+        <ul>
+          <li><div class="sq-dot"></div>Campanha de mensagem com ROAS 1,50x para R$ 2.104 investidos — retorno direto baixo</li>
+          <li><div class="sq-dot"></div>CPP de R$ 285 na campanha de validação inicial — 4x mais caro que as campanhas maduras</li>
+          <li><div class="sq-dot"></div>Alta fragmentação: 30+ conjuntos inativos aumentando complexidade da conta</li>
+          <li><div class="sq-dot"></div>Campanha de tráfego sem compras registradas no pixel — funil incompleto</li>
+          <li><div class="sq-dot"></div>CTR de 0,04% na campanha de awareness — audiência fria não qualificada</li>
+          <li><div class="sq-dot"></div>Muitas cópias de anúncios gerando sobreposição de públicos no leilão</li>
+          <li><div class="sq-dot"></div>Taxa de conversão WPP → venda de ~0,9% sem rastreamento estruturado</li>
+        </ul>
+      </div>
+      <div class="sq sq-oport">
+        <div class="sq-head">
+          <div class="sq-ico">🚀</div>
+          <div>
+            <div class="sq-label">Externo · Favorável</div>
+            <div class="sq-name">Oportunidades de Crescimento</div>
+          </div>
+        </div>
+        <ul>
+          <li><div class="sq-dot"></div>Escalar [RMKT] Compra (ROAS 8,51x) com aumento gradual de orçamento diário</li>
+          <li><div class="sq-dot"></div>Escalar Mix Público Quente 14/05 (ROAS 9,25x) — melhor custo-benefício ativo</li>
+          <li><div class="sq-dot"></div>Estruturar fluxo de conversão no WhatsApp para os 1.478 leads com CRM e follow-up</li>
+          <li><div class="sq-dot"></div>LAL 1% de compradores inexplorado — potencial de escala com público semelhante</li>
+          <li><div class="sq-dot"></div>Criar campanha de compra com criativos Review já validados (All Black + Fusca)</li>
+          <li><div class="sq-dot"></div>Sazonalidade de inverno favorece venda de capas automotivas — campanha temática</li>
+          <li><div class="sq-dot"></div>Otimizar campanha de mensagem com qualificação automatizada no WhatsApp</li>
+        </ul>
+      </div>
+      <div class="sq sq-riscos">
+        <div class="sq-head">
+          <div class="sq-ico">🛡️</div>
+          <div>
+            <div class="sq-label">Externo · Atenção</div>
+            <div class="sq-name">Riscos e Atenções</div>
+          </div>
+        </div>
+        <ul>
+          <li><div class="sq-dot"></div>CPM subindo com escala: de R$ 2 no awareness para R$ 27 no remarketing ativo</li>
+          <li><div class="sq-dot"></div>Saturação de públicos em campanhas rodando desde março/2026 sem rotação de criativos</li>
+          <li><div class="sq-dot"></div>Taxa WPP → venda desconhecida — risco de investir em leads sem qualificação</li>
+          <li><div class="sq-dot"></div>Dependência de poucos criativos validados — concentração de risco criativo</li>
+          <li><div class="sq-dot"></div>30+ conjuntos inativos dificultando a leitura do algoritmo do Meta</li>
+          <li><div class="sq-dot"></div>Concorrentes no segmento automotivo Nordeste podem encarecer o leilão</li>
+          <li><div class="sq-dot"></div>Mudanças de atribuição do Meta podem afetar os números de ROAS reportados</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div class="foot-brand">Meta Ads Report <span>· Maio 2026 · E-commerce + WhatsApp</span></div>
+      <div class="foot-info">Período: 01/05/2026 – 31/05/2026 · Gerado via Overclock</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── Reveal on scroll ─────────────────── */
+const revealObs = new IntersectionObserver((es) => {
+  es.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── Counter-up ─────────────────────── */
+function counter(el) {
+  const tgt = parseFloat(el.dataset.target);
+  const dec = parseInt(el.dataset.dec || '0');
+  const pre = el.dataset.pre || '';
+  const suf = el.dataset.suf || '';
+  const dur = 1600;
+  const t0 = performance.now();
+  const fmt = v => {
+    if(dec > 0) {
+      let [a,b] = v.toFixed(dec).split('.');
+      a = a.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+      return pre + a + ',' + b + suf;
+    }
+    return pre + Math.floor(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.') + suf;
+  };
+  const step = now => {
+    const p = Math.min((now-t0)/dur, 1);
+    const e = 1 - Math.pow(1-p, 4);
+    el.textContent = fmt(e * tgt);
+    if(p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const cObs = new IntersectionObserver((es) => {
+  es.forEach(e => { if(e.isIntersecting && !e.target._counted) { e.target._counted=true; counter(e.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => cObs.observe(el));
+
+/* ── Palette ─────────────────────────── */
+const BLUE  = '#3B82F6';
+const GREEN = '#10B981';
+const YEL   = '#F59E0B';
+const RED   = '#EF4444';
+const ORG   = '#F97316';
+const GRID  = 'rgba(255,255,255,0.06)';
+const MUTED = '#475569';
+
+Chart.defaults.color = '#64748B';
+Chart.defaults.font.family = "'Inter', sans-serif";
+
+/* ── Donut — Distribuição Investimento ─ */
+new Chart(document.getElementById('donutChart'), {
+  type: 'doughnut',
+  data: {
+    labels: [
+      '[Escala Baiana]','Mensagem WPP','Criativos Validados',
+      '[RMKT] Compra','[D] Tráfego','[A] Awareness',
+      '[D] 05/05','Val. Abril','Val. Criativo'
+    ],
+    datasets: [{
+      data: [2513.35, 2104.96, 1981.65, 1553.96, 471.54, 465.26, 387.23, 339.65, 285.67],
+      backgroundColor: [
+        'rgba(16,185,129,0.85)','rgba(59,130,246,0.85)','rgba(96,165,250,0.85)',
+        'rgba(37,99,235,0.85)','rgba(245,158,11,0.75)','rgba(249,115,22,0.75)',
+        'rgba(139,92,246,0.75)','rgba(236,72,153,0.75)','rgba(239,68,68,0.75)'
+      ],
+      borderColor: 'rgba(7,7,16,0.8)',
+      borderWidth: 3,
+      hoverOffset: 8,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '64%',
+    plugins: {
+      legend: {
+        position: 'right',
+        labels: { boxWidth: 10, boxHeight: 10, padding: 10, font: { size: 10 }, color: '#94A3B8' }
+      },
+      tooltip: {
+        backgroundColor: '#0c0c20',
+        borderColor: 'rgba(59,130,246,0.3)',
+        borderWidth: 1,
+        titleColor: '#fff',
+        bodyColor: '#94A3B8',
+        padding: 12,
+        callbacks: {
+          label: ctx => {
+            const total = 10103.27;
+            const pct = ((ctx.parsed/total)*100).toFixed(1);
+            const val = ctx.parsed.toFixed(2).replace('.',',');
+            return `  R$ ${val} (${pct}%)`;
+          }
+        }
+      }
+    },
+    animation: { animateRotate: true, duration: 1000 }
+  }
+});
+
+/* ── ROAS Bar (horizontal) ───────────── */
+const roasLabels = ['Mix PQ 14/05','[RMKT]','Val.Abril','Escala Baiana','Mix PQ abr2','Abertão NE','3 Abertão NE','Criativos Val.','[D] 05/05','Mensagem WPP','Val.Criativo'];
+const roasVals   = [9.25, 8.51, 7.62, 7.31, 7.45, 8.74, 8.19, 7.05, 6.14, 1.50, 1.48];
+const roasGastos = [604.70, 1553.96, 339.65, 2513.35, 513.00, 890.89, 895.15, 1981.65, 387.23, 2104.96, 285.67];
+
+new Chart(document.getElementById('roasChart'), {
+  type: 'bar',
+  data: {
+    labels: roasLabels,
+    datasets: [{
+      label: 'ROAS',
+      data: roasVals,
+      backgroundColor: roasVals.map(v => v >= 5 ? 'rgba(16,185,129,0.75)' : v >= 2 ? 'rgba(245,158,11,0.75)' : 'rgba(239,68,68,0.75)'),
+      borderColor:     roasVals.map(v => v >= 5 ? GREEN : v >= 2 ? YEL : RED),
+      borderWidth: 1, borderRadius: 5, borderSkipped: false,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#0c0c20', borderColor: 'rgba(59,130,246,0.3)', borderWidth: 1,
+        titleColor: '#fff', bodyColor: '#94A3B8', padding: 12,
+        callbacks: {
+          label: ctx => [` ROAS: ${roasVals[ctx.dataIndex].toFixed(2)}x`, ` Gasto: R$ ${roasGastos[ctx.dataIndex].toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}`]
+        }
+      }
+    },
+    scales: {
+      x: { grid: { color: GRID }, ticks: { color: MUTED, font: { size: 10 } }, border: { color: 'rgba(255,255,255,0.06)' } },
+      y: { grid: { display: false }, ticks: { color: '#94A3B8', font: { size: 10 } }, border: { color: 'rgba(255,255,255,0.06)' } }
+    },
+    animation: { duration: 900, easing: 'easeOutQuart' }
+  },
+  plugins: [{
+    id: 'refLine',
+    afterDraw(chart) {
+      const { ctx, scales: { x, y } } = chart;
+      const px = x.getPixelForValue(5);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(59,130,246,0.6)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(px, y.top);
+      ctx.lineTo(px, y.bottom);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(59,130,246,0.9)';
+      ctx.font = '700 10px Inter';
+      ctx.fillText('Meta 5x', px + 5, y.top + 14);
+      ctx.restore();
+    }
+  }]
+});
+
+/* ── Grouped Bar — Investido vs Receita ── */
+const campNames = ['Escala Baiana','RMKT Compra','Criativos Val.','Mensagem WPP','[D] 05/05','Val.Abril','Val.Criativo'];
+const investido = [2513.35, 1553.96, 1981.65, 2104.96, 387.23, 339.65, 285.67];
+const receita   = [18374.76, 13217.75, 13962.90, 3156.57, 2378.16, 2588.74, 423.99];
+
+new Chart(document.getElementById('compareChart'), {
+  type: 'bar',
+  data: {
+    labels: campNames,
+    datasets: [
+      {
+        label: 'Investido (R$)',
+        data: investido,
+        backgroundColor: 'rgba(59,130,246,0.65)',
+        borderColor: BLUE,
+        borderWidth: 1, borderRadius: 4,
+      },
+      {
+        label: 'Receita (R$)',
+        data: receita,
+        backgroundColor: 'rgba(16,185,129,0.65)',
+        borderColor: GREEN,
+        borderWidth: 1, borderRadius: 4,
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'top',
+        labels: { boxWidth: 12, boxHeight: 12, color: '#94A3B8', font: { size: 11 }, padding: 16 }
+      },
+      tooltip: {
+        backgroundColor: '#0c0c20', borderColor: 'rgba(59,130,246,0.3)', borderWidth: 1,
+        titleColor: '#fff', bodyColor: '#94A3B8', padding: 12,
+        callbacks: {
+          label: ctx => {
+            const v = ctx.parsed.y;
+            return ` ${ctx.dataset.label}: R$ ${v.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: '#94A3B8', font: { size: 10 } }, border: { color: 'rgba(255,255,255,0.06)' } },
+      y: { grid: { color: GRID }, ticks: { color: MUTED, font: { size: 10 } }, border: { color: 'rgba(255,255,255,0.06)' } }
+    },
+    animation: { duration: 900, easing: 'easeOutQuart' }
+  }
+});
+</script>
+</body>
+</html>
